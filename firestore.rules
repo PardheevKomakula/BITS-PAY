@@ -1,0 +1,51 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // IMPORTANT: These rules are designed for server-side access only
+    // All client access should go through your backend API
+    
+    // Deny all direct client access - only allow server-side access via Admin SDK
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    // Alternative approach if you need some client access:
+    // Uncomment the rules below and comment out the rule above
+    
+    /*
+    // Students collection - only authenticated users can read their own data
+    match /students/{studentId} {
+      allow read: if request.auth != null && request.auth.token.hallTicket == resource.data.hallTicket;
+      allow write: if false; // Only server can write
+    }
+    
+    // Fee heads collection - only authenticated users can read their own fees
+    match /feeHeads/{feeId} {
+      allow read: if request.auth != null && 
+                     (request.auth.token.hallTicket == resource.data.hallTicket ||
+                      request.auth.token.hallTicket == resource.data.studentId);
+      allow write: if false; // Only server can write
+    }
+    
+    // Users collection - only authenticated users can read their own data
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.token.hallTicket == resource.data.hallTicket;
+      allow write: if false; // Only server can write
+    }
+    
+    // Transactions collection - only authenticated users can read their own transactions
+    match /transactions/{transactionId} {
+      allow read: if request.auth != null && request.auth.token.hallTicket == resource.data.hallTicket;
+      allow write: if false; // Only server can write
+    }
+    
+    // Admin access (if you implement Firebase Auth for admins)
+    match /{document=**} {
+      allow read, write: if request.auth != null && 
+                            request.auth.token.role == 'admin' || 
+                            request.auth.token.role == 'super_admin';
+    }
+    */
+  }
+}
